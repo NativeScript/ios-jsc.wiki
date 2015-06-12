@@ -6,3 +6,4 @@
  - [Clang Module Maps](http://clang.llvm.org/docs/Modules.html)
  - [The Unofficial Guide to xcconfig files](http://pewpewthespells.com/blog/xcconfig_guide.html)
  - [w3c JavaScript APIs](http://www.w3.org/standards/techs/js#w3c_all)
+ - [fuckingclangwarnings](http://fuckingclangwarnings.com/)
