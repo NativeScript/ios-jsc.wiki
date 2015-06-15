@@ -7,3 +7,4 @@
  - [The Unofficial Guide to xcconfig files](http://pewpewthespells.com/blog/xcconfig_guide.html)
  - [w3c JavaScript APIs](http://www.w3.org/standards/techs/js#w3c_all)
  - [fuckingclangwarnings](http://fuckingclangwarnings.com/)
+ - [Clang Docs: Writing RecursiveASTVisitor based ASTFrontendActions.](http://clang.llvm.org/docs/RAVFrontendAction.html)
