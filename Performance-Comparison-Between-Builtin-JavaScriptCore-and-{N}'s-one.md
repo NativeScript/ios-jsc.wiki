@@ -28,3 +28,7 @@ iOS v 11.4.1 (15G77)
 | 100x [Richards](https://raw.githubusercontent.com/chromium/octane/master/richards.js)                      | 320 - 380 | 350 - 380 |         |
 |  100x [Crypto.encrypt](https://raw.githubusercontent.com/chromium/octane/master/crypto.js)                 | 350 - 400 | 375 - 400 |         |
 | 100x [code-load.runCodeLoadClosure](https://raw.githubusercontent.com/chromium/octane/master/code-load.js) | 54 - 140  | 55 - 110  |         |
+
+
+# Measure different {N} runtime versions' performance
+The [TnsJsPerformanceBenchmarks](https://github.com/mbektchiev/TnsJsPerformanceBenchmarks) app can be used for comparing the performance between different versions of {N}. Just follow the installation instructions and perform multiple runs with different runtime packages while keeping track of the outcomes.
