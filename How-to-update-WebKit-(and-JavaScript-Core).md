@@ -6,6 +6,7 @@
 4. Merge the tag in the `ios` branch with `git checkout ios; git merge <tag-name>`
 5. Manually resolve any conflicts that may have occurred
 6. Build, test and fix any errors or bugs which might have been introduced
+7. Update scripts if needed - taking changes from [webkit](https://github.com/NativeScript/webkit/blob/ios/Tools/Scripts) and applying them in [ns-setup](https://github.com/NativeScript/ns-setup/blob/dd74683bfd4d0cd523b2bbc450bc6de5d5ca58e5/install/ios-runtime/scripts)
 
 ## Choose a stable version tag to update to
 
