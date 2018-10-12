@@ -43,7 +43,13 @@ git checkout <official-releases|<trunk-sha>>
 ```
   * Delete the whole src/webkit submodule's working directory: `find <path-to-ios-runtime>/src/webkit -depth 1 -maxdepth 1 ! -name .git -exec rm -rf {} \;`
   * Copy all files to the WebKit submodule `find WebKit-SVN/ -depth 1 -maxdepth 1 ! -name .svn -exec cp -r {} <path-to-ios-runtime>/src/webkit/ \;`
-  * Review and commit changes in `<path-to-ios-runtime>/src/webkit` stating how they have been obtained in the commit message.
+  * Review and commit changes in `<path-to-ios-runtime>/src/webkit` stating how they have been obtained in the commit message. E.g.
+```
+Update WebKit from iOS 12.0 release
+
+https://trac.webkit.org/log/webkit/releases/Apple/iOS%2012.0/JavaScriptCore
+The whole source tree is copied from the corresponding tag https://svn.webkit.org/repository/webkit/tags/Safari-606.1.36.0.3
+```
 
 
 
