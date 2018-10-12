@@ -3,10 +3,24 @@
 1. [Choose a stable version to update to](#choose-a-stable-version-to-update-to)
 2. [Recreate the release branch in Git from the SVN repository](#recreate-the-release-branch-in-git-from-the-svn-repository)
 3. Tag the new branch with `git tag <tag-name>; git push origin <tag-name>`
-4. Merge the tag in the `ios` branch with `git checkout ios; git merge <tag-name>`
-5. Manually resolve any conflicts that may have occurred
-6. Build, test and fix any errors or bugs which might have been introduced
-7. Update scripts if needed - taking changes from [webkit](https://github.com/NativeScript/webkit/blob/ios/Tools/Scripts) and applying them in [ns-setup](https://github.com/NativeScript/ns-setup/blob/dd74683bfd4d0cd523b2bbc450bc6de5d5ca58e5/install/ios-runtime/scripts)
+4. Merge the tag in the `official-releases` branch. All conflicts must be resolved in favour of the new tag with the [`ours` merge strategy](https://git-scm.com/docs/merge-strategies#merge-strategies-octopus):
+<!-- Note the hyperlink's hashtag is `octupus` because `recursive` with ours and `ours` have one and the same anchor tag ... 🐛 -->
+```
+git fetch
+git checkout <tag-name>
+git merge -s ours origin/official-releases
+git push origin HEAD:official-releases
+git checkout official-releases; git pull; git merge <tag-name>
+```
+5. Merge the `official-releases` branch in `ios` with:
+```
+git checkout ios
+git pull
+git merge origin/official-releases
+```
+6. Manually resolve all conflicts
+7. Build, test and fix any errors or bugs which might have been introduced
+8. Update scripts if needed - taking changes from [webkit](https://github.com/NativeScript/webkit/blob/ios/Tools/Scripts) and applying them in [ns-setup](https://github.com/NativeScript/ns-setup/blob/dd74683bfd4d0cd523b2bbc450bc6de5d5ca58e5/install/ios-runtime/scripts)
 
 ## Choose a stable version tag to update to
 
