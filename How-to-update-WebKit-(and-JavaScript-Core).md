@@ -36,11 +36,11 @@ git merge origin/official-releases
 Since all git forks of the [official WebKit repository](https://svn.webkit.org/repository/webkit) lack the releases, tags and branches of the SVN repository we need to manually recreate the chosen version's state by applying the appropriate patches that have been added to the original repository. This process hasn't been automated and must be done manually by following these steps:
 
   * Checkout the release tag with `svn checkout 'https://svn.webkit.org/repository/webkit/tags/<tag-name>' WebKit-SVN`
-  * In `src/webkit` submodule checkout the latest webkit tag that we have (e.g. 11.2.5) OR the nearest trunk commit if a major new version will be taken. See [Find the commit in master where to base the new release branch in git](#find-the-commit-in-master-where-to-base-the-new-release-branch-in-git) for more instructions.
-		```
-		cd <path-to-ios-runtime>/src/webkit;
-		git checkout <tag-or-sha>
-		```
+  * In `src/webkit` submodule checkout the `official-releases` branch OR the nearest trunk commit if a major new version will be taken. See [Find the commit in master where to base the new release branch in git](#find-the-commit-in-master-where-to-base-the-new-release-branch-in-git) for more instructions.
+```
+cd <path-to-ios-runtime>/src/webkit;
+git checkout <official-releases|<trunk-sha>>
+```
   * Delete the whole src/webkit submodule's working directory: `find <path-to-ios-runtime>/src/webkit -depth 1 -maxdepth 1 ! -name .git -exec rm -rf {} \;`
   * Copy all files to the WebKit submodule `find WebKit-SVN/ -depth 1 -maxdepth 1 ! -name .svn -exec cp -r {} <path-to-ios-runtime>/src/webkit/ \;`
   * Review and commit changes in `<path-to-ios-runtime>/src/webkit` stating how they have been obtained in the commit message.
