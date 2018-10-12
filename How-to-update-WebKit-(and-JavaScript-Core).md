@@ -1,10 +1,10 @@
-# How to update WebKit (and JavaScriptCore)
+# Update algorithm
 
-1. [Choose a stable version to update to](#choose-a-stable-version-to-update-to)
-2. [Recreate the release branch in Git from the SVN repository](#recreate-the-release-branch-in-git-from-the-svn-repository)
+1. [Choose a stable version to update to](#choosing-a-stable-version-tag-to-update-to)
+2. [Recreate the release branch in Git from the SVN repository](#recreating-the-release-branch-in-git-from-the-svn-repository)
 3. Tag the new branch with `git tag <tag-name>; git push origin <tag-name>`
 4. Merge the tag in the `official-releases` branch. All conflicts must be resolved in favour of the new tag with the [`ours` merge strategy](https://git-scm.com/docs/merge-strategies#merge-strategies-octopus):
-<!-- Note the hyperlink's hashtag is `octupus` because `recursive` with ours and `ours` have one and the same anchor tag ... 🐛 -->
+<!-- Note the hyperlink's hashtag is `octopus` because `recursive` with ours and `ours` have one and the same anchor tag ... 🐛 -->
 ```
 git fetch
 git checkout <tag-name>
@@ -22,21 +22,25 @@ git merge origin/official-releases
 7. Build, test and fix any errors or bugs which might have been introduced
 8. Update scripts if needed - taking changes from [webkit](https://github.com/NativeScript/webkit/blob/ios/Tools/Scripts) and applying them in [ns-setup](https://github.com/NativeScript/ns-setup/blob/dd74683bfd4d0cd523b2bbc450bc6de5d5ca58e5/install/ios-runtime/scripts)
 
-## Choose a stable version tag to update to
+***
+
+# Detailed instructions
+
+## Choosing a stable version tag to update to
 
 1. Choose a stable released version from [webkit/releases/Apple](https://trac.webkit.org/browser/webkit/releases/Apple?order=date&desc=1)
 2. Open the log of one of the directories, e.g. [iOS 11.3/JavaScriptCore](https://trac.webkit.org/log/webkit/releases/Apple/iOS%2011.3/JavaScriptCore)
 3. Find out which tag was released and use it later when checking it out from SVN (e.g. **Safari-605.1.33.0.2**)
 
 
-## Recreate the release branch in Git from the SVN repository
+## Recreating the release branch in Git from the SVN repository
 
 **Untested***: We can use [these instructions](https://trac.webkit.org/wiki/UsingGitWithWebKit) to clone the branch directly from SVN. Should attempt this approach on the next update!
 
 Since all git forks of the [official WebKit repository](https://svn.webkit.org/repository/webkit) lack the releases, tags and branches of the SVN repository we need to manually recreate the chosen version's state by applying the appropriate patches that have been added to the original repository. This process hasn't been automated and must be done manually by following these steps:
 
   * Checkout the release tag with `svn checkout 'https://svn.webkit.org/repository/webkit/tags/<tag-name>' WebKit-SVN`
-  * In `src/webkit` submodule checkout the `official-releases` branch OR the nearest trunk commit if a major new version will be taken. See [Find the commit in master where to base the new release branch in git](#find-the-commit-in-master-where-to-base-the-new-release-branch-in-git) for more instructions.
+  * In `src/webkit` submodule checkout the `official-releases` branch OR the nearest trunk commit if a major new version will be taken. See [Find the commit in master where to base the new release branch in git](#finding-the-commit-in-master-where-to-base-the-new-release-branch-in-git) for more instructions.
 ```
 cd <path-to-ios-runtime>/src/webkit;
 git checkout <official-releases|<trunk-sha>>
@@ -53,7 +57,7 @@ The whole source tree is copied from the corresponding tag https://svn.webkit.or
 
 
 
-## Find the commit in master where to base the new release branch in git:
+## Finding the commit in master where to base the new release branch in git
 
 Whenever we update to a major new version of WebKit its better to base the new release branch (e.g. 12.x) on the first commit from master where the released SVN tag has diverged from trunk. This way the recreated release branch in git should have the smallest possible size, as it will only contain the differences that have been cherry picked in the corresponding SVN branch (but squashed in a single update commit). To find out which is this trunk commit do the following (shell commands are meant to be executed in the `src/webkit` directory):
 
