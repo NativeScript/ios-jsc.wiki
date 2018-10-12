@@ -39,7 +39,7 @@ git merge origin/official-releases
 
 Since all git forks of the [official WebKit repository](https://svn.webkit.org/repository/webkit) lack the releases, tags and branches of the SVN repository we need to manually recreate the chosen version's state by applying the appropriate patches that have been added to the original repository. This process hasn't been automated and must be done manually by following these steps:
 
-  * Checkout the release tag with `svn checkout 'https://svn.webkit.org/repository/webkit/tags/<tag-name>' WebKit-SVN`
+  * Checkout the release tag in a new directory with `svn checkout 'https://svn.webkit.org/repository/webkit/tags/<tag-name>' WebKit-SVN` OR reuse your previous `WebKit-SVN` directory with `svn sw https://svn.webkit.org/repository/webkit/tags/<tag-name>` 
   * In `src/webkit` submodule checkout the `official-releases` branch OR the nearest trunk commit if a major new version will be taken. See [Find the commit in master where to base the new release branch in git](#finding-the-commit-in-master-where-to-base-the-new-release-branch-in-git) for more instructions.
 ```
 cd <path-to-ios-runtime>/src/webkit;
