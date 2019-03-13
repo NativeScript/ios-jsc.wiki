@@ -1,7 +1,7 @@
 # Update algorithm
 
 1. [Choose a stable version to update to](#choosing-a-stable-version-tag-to-update-to)
-2. [Recreate the release branch in Git from the SVN repository](#recreating-the-release-branch-in-git-from-the-svn-repository)
+2. [Recreate the release branch in Git from the SVN repository](#recreating-the-release-branch-in-git-from-the-svn-repository) **Next time we should try using git-svn as per [these instructions]( https://trac.webkit.org/wiki/UsingGitWithWebKit#CheckingoutSubversionbranches)** _Disclaimer: fetching from SVN could take hours and occupy gigabytes so we need to carefully specify the refspec_
 3. Tag the new branch with `git tag <tag-name>; git push origin <tag-name>`
 4. Merge the tag in the `official-releases` branch. All conflicts must be resolved in favour of the new tag with the [`ours` merge strategy](https://git-scm.com/docs/merge-strategies#merge-strategies-octopus):
 <!-- Note the hyperlink's hashtag is `octopus` because `recursive` with ours and `ours` have one and the same anchor tag ... 🐛 -->
