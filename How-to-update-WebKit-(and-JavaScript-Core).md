@@ -3,20 +3,20 @@
 1. [Choose a stable version to update to](#choosing-a-stable-version-tag-to-update-to)
 2. [Recreate the release branch in Git from the SVN repository](#recreating-the-release-branch-in-git-from-the-svn-repository) **Next time we should try using git-svn as per [these instructions]( https://trac.webkit.org/wiki/UsingGitWithWebKit#CheckingoutSubversionbranches)** _Disclaimer: fetching from SVN could take hours and occupy gigabytes so we need to carefully specify the refspec_
 3. Tag the new branch with `git tag <tag-name>; git push origin <tag-name>`
-4. Merge the tag in the `official-releases` branch. All conflicts must be resolved in favour of the new tag with the [`ours` merge strategy](https://git-scm.com/docs/merge-strategies#merge-strategies-octopus):
+4. Merge the tag in the `ios-official` branch. All conflicts must be resolved in favour of the new tag with the [`ours` merge strategy](https://git-scm.com/docs/merge-strategies#merge-strategies-octopus):
 <!-- Note the hyperlink's hashtag is `octopus` because `recursive` with ours and `ours` have one and the same anchor tag ... 🐛 -->
 ```
 git fetch
 git checkout <tag-name>
-git merge -s ours origin/official-releases
-git push origin HEAD:official-releases
-git checkout official-releases; git pull; git merge <tag-name>
+git merge -s ours origin/ios-official
+git push origin HEAD:ios-official
+git checkout ios-official; git pull; git merge <tag-name>
 ```
-5. Merge the `official-releases` branch in `ios` with:
+5. Merge the `ios-official` branch in `ios` with:
 ```
 git checkout ios
 git pull
-git merge origin/official-releases
+git merge origin/ios-official
 ```
 6. Manually resolve all conflicts
 7. Build, test and fix any errors or bugs which might have been introduced
@@ -40,10 +40,10 @@ git merge origin/official-releases
 Since all git forks of the [official WebKit repository](https://svn.webkit.org/repository/webkit) lack the releases, tags and branches of the SVN repository we need to manually recreate the chosen version's state by applying the appropriate patches that have been added to the original repository. This process hasn't been automated and must be done manually by following these steps:
 
   * Checkout the release tag in a new directory with `svn checkout 'https://svn.webkit.org/repository/webkit/tags/<tag-name>' WebKit-SVN` OR reuse your previous `WebKit-SVN` directory with `svn sw https://svn.webkit.org/repository/webkit/tags/<tag-name>` 
-  * In `src/webkit` submodule checkout the `official-releases` branch OR the nearest trunk commit if a major new version will be taken. See [Find the commit in master where to base the new release branch in git](#finding-the-commit-in-master-where-to-base-the-new-release-branch-in-git) for more instructions.
+  * In `src/webkit` submodule checkout the `ios-official` branch OR the nearest trunk commit if a major new version will be taken. See [Find the commit in master where to base the new release branch in git](#finding-the-commit-in-master-where-to-base-the-new-release-branch-in-git) for more instructions.
 ```
 cd <path-to-ios-runtime>/src/webkit;
-git checkout <official-releases|<trunk-sha>>
+git checkout <ios-official|<trunk-sha>>
 ```
   * Delete the whole src/webkit submodule's working directory: `find <path-to-ios-runtime>/src/webkit -depth 1 -maxdepth 1 ! -name .git -exec rm -rf {} \;`
   * Copy all files to the WebKit submodule `find WebKit-SVN/ -depth 1 -maxdepth 1 ! -name .svn -exec cp -r {} <path-to-ios-runtime>/src/webkit/ \;`
