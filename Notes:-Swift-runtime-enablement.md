@@ -157,7 +157,7 @@ Important note: I haven’t digged deep enough in options 2,3 and 4 because sour
 # Known limitations:
 
 ## Exending Swift classes
-Initially users won’t be able to extend swift classes because of the static binding. @Vladimir Mutafov proposed a solution similar to the static binding generator in the android-runtime, i.e. generating swift classes/files before compiling using soucekit LSP - https://github.com/apple/sourcekit-lsp
+Initially users won’t be able to extend swift classes because of the static binding. @vmutafov proposed a solution similar to the static binding generator in the android-runtime, i.e. generating swift classes/files before compiling using soucekit LSP - https://github.com/apple/sourcekit-lsp
 
 ## Useful links:
 
