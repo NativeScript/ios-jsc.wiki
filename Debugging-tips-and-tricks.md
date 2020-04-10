@@ -1,12 +1,19 @@
+This is a list of some useful tricks that can be used for easier diagnostics while working with the iOS Runtime.
+
 ## CMake dump all defined vars:
+```
 get_cmake_property(_variableNames VARIABLES)
 list (SORT _variableNames)
 foreach (_variableName ${_variableNames})
     message(STATUS "${_variableName}=${${_variableName}}")
 endforeach()
+```
+
+## WebKit CMake options
+`-DENABLED_COMPILER_SANITIZERS=address | undefined | …`
 
 ## JSC Environment options
-JSC_useDollarVM=1 for release builds needs the following in Options.cpp:
+`JSC_useDollarVM=1`, for release builds needs the following in Options.cpp:
 ```
 #ifdef NDEBUG
 bool restrictedOptionsEnabled = true;
@@ -27,18 +34,18 @@ JSC_logGC=2
 ```
 
 ## Dynamically set options:
+```
 (lldb) p JSC::Options::setOption("logGC=2")
 (lldb) p JSC::Options::setOption("logGC=0”)
-
-## WebKit CMake options
--DENABLED_COMPILER_SANITIZERS=address | undefined | …
-
-##Debugging internal JS methods 
-@$vm.print("***** ensureReigsetered Key: " + key + "\n"); requires JSC_useDollarVM 1
-
-_In `JSDollarVM::finishCreation` are listed all supported functions_
+```
+## Debugging internal JS methods 
+```
+@$vm.print("***** ensureReigsetered Key: " + key + "\n");
+```
+**Requires `JSC_useDollarVM=1`. In `JSDollarVM::finishCreation` are listed all supported functions.**
 
 ## Callstacks
+
 ### Native callstack:
 * Obj-C Property `NSThread.callStackSymbols`
 * `console.log(NSThread.callStackSymbols)`
